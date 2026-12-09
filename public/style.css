@@ -8,6 +8,8 @@ body {
     transform: scale(0.8) translateY(-30vh);
 }
 
+#view.uploads-active { transform: none; }
+
 #Header1{
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     margin-left: 800px;
@@ -801,4 +803,72 @@ background-color: rgb(247, 255, 255);
 #uploadButton{
     height: 100px;
     width: 10px;
+}
+
+
+/*  Style for upload system*/ 
+body {
+  background-color: black;
+  margin: 0;
+}
+
+.backgroundBoxUploadsWrapped {
+  position: fixed;
+  top: 55%;
+  left: 42px;
+  transform: translateY(-50%);
+  z-index: 2;
+  
+}
+
+.backgroundBoxUploads {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  width: 400px;
+  height: 700px;
+  border-radius: 10px;
+  background-color: rgb(22, 22, 22);
+  box-sizing: border-box;
+  padding: 16px;
+}
+.backgroundBoxUploads > * {
+    height: 170px;
+    width: 380px;
+    background-color: rgba(49, 51, 50, 0.329);
+    border-radius: 20px;
+    transform: translateY(-50px);
+    
+    
+}
+#fileUploadsButton{
+   border-radius: 20px;
+   width: 130px;
+   height: 40px; 
+   border-color: rgba(240, 248, 255, 0);
+   border: none;
+   font-family:"Archivo Black", sans-serif;
+   position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+#backgroundBoxHeadingText{
+    color: white;
+    position: absolute;
+    font-family: "Archivo Black", sans-serif;
+    top: 20px;
+  left: 25px;
+  font-size: 17px;
+}
+#backgroundBoxText1 {
+    color: white;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 14px;
+}
+#backgroundBoxText2 {
+    color: white;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 14px;
 }

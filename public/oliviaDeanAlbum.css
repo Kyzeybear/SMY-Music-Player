@@ -11,7 +11,7 @@ body {
     overflow-x: hidden;
 }
 .everythingButFixed {
-    transform: translateX(100px) scale(0.9) translateY(-50px);
+    transform: translateX(300px) scale(0.9) translateY(-50px);
 }
 
 

@@ -7,6 +7,10 @@ const routeMap = new Map()
 routeMap.set('home', document.createElement('div'))
 let currentPage = 'home'
 
+const pageConfig = {
+    fileUploads: { display: 'flex' }
+}
+
 function showPage (pageName, html){
     let currentPageContainer = routeMap.get(currentPage)
     currentPageContainer.replaceChildren(...viewBox.childNodes)
@@ -19,6 +23,9 @@ function showPage (pageName, html){
         routeMap.set(pageName,targetPageContainer)
     }
     viewBox.replaceChildren(...targetPageContainer.childNodes)
+    viewBox.style.display = pageConfig[pageName]?.display ?? ''
+viewBox.classList.toggle('uploads-active', pageName === 'fileUploads')
+    window.scrollTo(0, 0)
     currentPage = pageName
     return firstRoute
 
@@ -28,34 +35,48 @@ function showPage (pageName, html){
 
 
 let albumScriptLoaded = false;
+let isUploadPage = false;
 
-
-
-function loadAlbumScript() {
-    if (albumScriptLoaded) return;
-
+function createScript (scriptId, scriptSrc, onReady){
+    if(document.getElementById(scriptId)){
+        onReady?.();
+        return;
+    }
+    
     const script = document.createElement('script');
-    script.id = 'olivia-dean-script';
-    script.src = 'oliviaDeanAlbum.js';
+    script.id = scriptId;
+    script.src = scriptSrc;
     script.onload = () => {
-        albumScriptLoaded = true;
-        window.initOliviaDeanAlbum();
     };
     script.onerror = () => {
-        albumScriptLoaded = false;
         script.remove();
-        console.error('Could not load oliviaDeanAlbum.js');
-    };
+        console.error('Could not load script');
+    }
     document.body.appendChild(script);
 }
+function loadAlbumScript() {
+     if (!albumScriptLoaded){
+        createScript('olivia-dean-script','oliviaDeanAlbum.js',() =>{
+        window.initOliviaDeanAlbum?.(); })
+        albumScriptLoaded = true
+    }
+    else if (isUploadPage){
+        createScript('file-uploads-script','fileUploads.js')
+    }
+}
 
-function albumRender(html){
-    const isNewAlbumPage = showPage('album', html);
+function albumRender(pageName, html){
+    const isNewAlbumPage = showPage(pageName, html);
     if (isNewAlbumPage) loadAlbumScript();
     ablbumPageLoaded = true;
+    if (ablbumPageLoaded) {
     history.pushState({ pageName: 'album', isAlbumPage: true }, "", "#the-art-of-loving");
+    }
+    if (isUploadPage){
+    history.pushState({ pageName: 'fileUploads', isAlbumPage: false }, "", "#fileUploads");    
     window.scrollTo(0, 0);
     viewBox.style.display = 'flex';
+    }
 }
 
 document.addEventListener('click',(e)=>{
@@ -67,7 +88,7 @@ const deanImage = e.target.closest('#oliviaDeanAlbumPage')
 
     fetch('OliviaDeanAlbum.html')
         .then (response => response.text())
-        .then (html => albumRender(html))
+        .then (html => albumRender('album',html))
         .catch (err => console.log('error caught', err))
 
     
@@ -89,6 +110,20 @@ document.addEventListener('click',()=>{
     }
     oliviaDeanPlaylist = BeabadoobeePylonAlbum
 })
+
+
+})
+document.addEventListener('click', (e)=>{
+const buttonTag = e.target.closest('#fileUploadsButton')
+if (!buttonTag) return;
+isUploadPage = true 
+fetch('fileUploads.html')
+        .then (response => response.text())
+        .then (html => albumRender('fileUploads',html))
+        .catch (err => console.log('error caught', err))
+
+
+
 
 })
 
