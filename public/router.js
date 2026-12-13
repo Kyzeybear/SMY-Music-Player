@@ -54,24 +54,25 @@ function createScript (scriptId, scriptSrc, onReady){
     }
     document.body.appendChild(script);
 }
-function loadAlbumScript() {
-     if (!albumScriptLoaded){
+function loadAlbumScript(pageName) {
+     if (pageName ==  "album"){
         createScript('olivia-dean-script','oliviaDeanAlbum.js',() =>{
-        window.initOliviaDeanAlbum?.(); })
+         })
         albumScriptLoaded = true
     }
-    else if (isUploadPage){
+    else if (pageName ==  "fileUploads"){
         createScript('file-uploads-script','fileUploads.js')
     }
 }
 
 function albumRender(pageName, html){
     const isNewAlbumPage = showPage(pageName, html);
-    if (isNewAlbumPage) loadAlbumScript();
-    ablbumPageLoaded = true;
+    if (isNewAlbumPage) loadAlbumScript(pageName);
     if (ablbumPageLoaded) {
     history.pushState({ pageName: 'album', isAlbumPage: true }, "", "#the-art-of-loving");
-    }
+    ablbumPageLoaded = true;
+    isUploadPage = false;
+}
     if (isUploadPage){
     history.pushState({ pageName: 'fileUploads', isAlbumPage: false }, "", "#fileUploads");    
     window.scrollTo(0, 0);
@@ -85,7 +86,7 @@ const deanImage = e.target.closest('#oliviaDeanAlbumPage')
 
     if (!deanImage) return;
     if(ablbumPageLoaded) return;
-
+    ablbumPageLoaded = true;
     fetch('OliviaDeanAlbum.html')
         .then (response => response.text())
         .then (html => albumRender('album',html))
@@ -99,6 +100,7 @@ const headerTag = e.target.closest('#smy1')
 if(!headerTag) return;
 
 ablbumPageLoaded = false
+isUploadPage = false;
 e.preventDefault()
 history.pushState({ pageName: 'home', isAlbumPage: false }, "", "#/")
 showPage('home')
@@ -121,6 +123,22 @@ fetch('fileUploads.html')
         .then (response => response.text())
         .then (html => albumRender('fileUploads',html))
         .catch (err => console.log('error caught', err))
+
+
+
+
+})
+
+document.addEventListener('click', (e)=>{
+const browseButton = e.target.closest('#fileBrowseButton')
+if (!browseButton) return;
+
+ablbumPageLoaded = false
+isUploadPage = false;
+e.preventDefault()
+history.pushState({ pageName: 'home', isAlbumPage: false }, "", "#/")
+showPage('home')
+window.scrollTo(0, 2248)
 
 
 

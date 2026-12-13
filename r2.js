@@ -12,7 +12,7 @@ const r2 = new S3Client({
   },
 })
 
-// Uploads one multer file and returns its key (its "path" inside the bucket)
+
 async function uploadFile(file, folder) {
   const key = `${folder}/${crypto.randomUUID()}${path.extname(file.originalname)}`
   await r2.send(new PutObjectCommand({

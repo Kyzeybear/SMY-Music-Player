@@ -133,7 +133,7 @@ width="200">
 <p id="footerlabel">POPING VIDEOS</p>
 
 <div class="videos">
-<iframe  id ="youtube1" width="1000" height="600" src="https://www.youtube.com/embed/iqGAW57EudQ?si=W48r4ku0TE3zf_Vd"
+<iframe  id ="youtube1" width="1000" height="600" src="https://www.youtube.com/embed/7PG32Jo99QE?si=enqbquqUPLhSgDmW"
 title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 referrerpolicy="strict-origin-when-cross-origin" 
 allowfullscreen></iframe>
@@ -167,12 +167,11 @@ allowfullscreen></iframe>
   <div></div>
  
 <div class = "poppingAlbumsWrapped"> 
-  <div class = poppingAblumsTitleWrapped>
+  
  <span class ="poppingAblumsTitle"><h3>Popping Albums</h3></span>
- </div>
  <div class = poppingAlbumsImgWrapper>
  <div class = "poppingAlbumsImg">
- <img src = "images/oliviaAlbum.png">
+ <img src = "images/oliviaAlbum.png" id = "nullSong1">
  <a ><img src = "images/theArtofLoving_Dean.jpg" id = "oliviaDeanAlbumPage"></a>
    <img src = "images/theWorkOfArt_Asake.jpeg">
     <img src = "images/wishboneDeluxe_ConanGray.jpe">
@@ -196,6 +195,9 @@ allowfullscreen></iframe>
 
 
 </div>
+<div id = "song-grid">
+<span class ="Browsesongs"><h3>Browse Songs</h3></span>
+</div>
 
 <div class ="page-wrapperFoot">
 <div class = "bottomPage">
@@ -208,16 +210,21 @@ allowfullscreen></iframe>
 </iframe>
 </main>
 <div class="backgroundBoxUploadsWrapped">
-  <h1 id = "backgroundBoxHeadingText">Community</h1>
+
   <div class="backgroundBoxUploads">
     
     <div>
+      <h1 id = "backgroundBoxHeadingText">Community</h1>
       <pre id = "backgroundBoxText1">     Import your own songs!</pre>
       <pre id = "backgroundBoxText2">     Want to add to the community library? 
      Import your favorite songs now!</pre>
       <button id = "fileUploadsButton">Upload songs</button>
     </div>
-    <div></div>
+    <div>
+       <pre id = "backgroundBoxText1">     Ready to start listening?</pre>
+      <pre id = "backgroundBoxText2">     Jump-start your music journey!</pre>
+      <button id = "fileBrowseButton">Browse</button>
+    </div>
   </div>
 </div>
 
@@ -236,5 +243,7 @@ allowfullscreen></iframe>
 </div>
 <script src="router.js"></script>
 <script src = "player.js"></script>
+<script src = "fileUploads.js"></script>
+<script src = "songUploads.js"></script>
 </body>
 </html>

@@ -142,7 +142,7 @@ width: 200px
     place-items: center;   
     position: relative;
    left: 50px;
-     border: 1px solid hsl(295, 90%, 73%);
+     border: 1px solid hsl(0, 0%, 100%);
      border-radius: 40px
 
 }
@@ -484,15 +484,16 @@ width: 300px;
     border-radius: 30px;
 }
 .poppingAblumsTitle{
-position: absolute;
-bottom: 500px;
-left: 160px;
+  position: absolute;
+  top:-60%;
+  left:11%
 }
+
 .poppingAblumsTitle h3 {
-    color: aliceblue;
+    color: white;
     font-family: "Raleway", sans-serif;
-  font-optical-sizing: auto;
-  font-size: 23px;
+  font-size: 39px;
+
 }
 
 /* This is for Album Names*/
@@ -580,7 +581,8 @@ footer {
     background-color: rgb(0, 0, 0);
     height: 90px;
     right: 400px;
-    width:300dvh;
+    width:300%;
+    max-width: 5200px;
 }
 
 .fixedTopWrapped {
@@ -662,21 +664,23 @@ color: aliceblue;
 
 
     display: none;
-    height: 70px;
-    width:70px;
-    transform: translateX(-190px) translateY(220px);
+    height: 300px;
+    width:300px;
+    right:12%;
+    top:10%;
+    transform: translateX(0) translateY(0);
     font-size: 40px;
     font-family: "Archivo Black", sans-serif;
     z-index: 999;
 }
-.topImg:hover img {
+.topImg:hover {
 opacity: 0.6;
 }
 .playButton:hover{
     display: inline;
 }
 
-.topImg img:hover + .playButton {
+.topImg:hover .playButton {
     display: inline;
 }
 .webkitWrapped {
@@ -828,9 +832,9 @@ body {
   align-items: center;
   gap: 50px;
   width: 400px;
-  height: 700px;
+  height: 100vh;
   border-radius: 10px;
-  background-color: rgb(22, 22, 22);
+  background-color: rgb(17, 17, 17);
   box-sizing: border-box;
   padding: 16px;
 }
@@ -839,7 +843,7 @@ body {
     width: 380px;
     background-color: rgba(49, 51, 50, 0.329);
     border-radius: 20px;
-    transform: translateY(-50px);
+    transform: translateY(-70%);
     
     
 }
@@ -854,11 +858,23 @@ body {
   bottom: 20px;
   left: 20px;
 }
+
+#fileBrowseButton{
+   border-radius: 20px;
+   width: 130px;
+   height: 40px; 
+   border-color: rgba(240, 248, 255, 0);
+   border: none;
+   font-family:"Archivo Black", sans-serif;
+   position: absolute;
+  bottom: 20px;
+  left: 20px;   
+}
 #backgroundBoxHeadingText{
     color: white;
     position: absolute;
     font-family: "Archivo Black", sans-serif;
-    top: 20px;
+    bottom: 200px;
   left: 25px;
   font-size: 17px;
 }
@@ -871,4 +887,64 @@ body {
     color: white;
     font-family: 'Trebuchet MS', sans-serif;
     font-size: 14px;
+}
+
+#song-grid{
+    display: grid;
+    width: 55%;
+    background-color: rgba(255, 0, 0, 0);
+  min-height: 100px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+  transform: translateX(370px);
+}
+
+.song-card img {
+  width: 105%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 0.2px solid white ;
+}
+
+.song-card {
+  position: relative;
+}
+
+.song-card p {
+    color: white;
+    font-family: "Raleway", sans-serif;
+}
+
+.songplayButton{
+    height: 50px;
+    width: 50px;
+    background-color: rgba(37, 37, 37, 0.397);
+    border-color: rgba(240, 248, 255, 0);
+    border-radius: 50%;
+    position: absolute;
+    top: 55%;
+    right: 3%;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    display: none;
+}
+.song-card:hover{
+    opacity: 80%;
+}
+.song-card:hover .songplayButton {
+display: inline;
+opacity: 1;
+opacity: 100%;
+}
+
+.Browsesongs {
+position: absolute;
+color: white;
+top: -15%;
+font-size: 25px;
+left: 0%;
+
+font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
 }

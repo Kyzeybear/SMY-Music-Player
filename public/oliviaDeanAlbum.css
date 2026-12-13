@@ -11,7 +11,7 @@ body {
     overflow-x: hidden;
 }
 .everythingButFixed {
-    transform: translateX(300px) scale(0.9) translateY(-50px);
+    transform: translateX(300px) scale(0.9) translateY(400px);
 }
 
 
@@ -29,15 +29,18 @@ body::before {
     filter: blur(30px);
 }
 .topImg img {
-height: 300px;
-width: 300px;
-transform: scale(1.5);
-margin-top: 100px;
-border-radius: 15px;
-margin-bottom: 100px;
+
+position:absolute
 }
 .topImg {
-    transform: translateY(120px);
+    width: 400px;
+    height: 400px;
+    transform: translateY(-300px) translateX(-90px);
+    position: absolute;
+    background-size: cover;
+    border-radius: 10px;
+  background-position: center;
+    background-image: url(images/theArtofLoving_Dean.jpg);
 }
 
 
@@ -138,7 +141,7 @@ flex-wrap: wrap;
     list-style-type:none;
 }
 .albumText{
-   margin-left: 100px;
+   margin-left: 40px;
 }
 
 .allList{

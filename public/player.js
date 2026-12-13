@@ -120,17 +120,17 @@ currentTrack.addEventListener ('pause', ()=>{
 forwardButton.addEventListener('click', ()=>{
     playSong(currentIndex += 1)
     renderTrack()
-    window.deanFunctions.setRowchange()
+    window.deanFunctions?.setRowchange()
 })
 
 backwardButton.addEventListener('click', ()=>{
     playSong(currentIndex -= 1)
     renderTrack()
-    window.deanFunctions.setRowchange()
+    window.deanFunctions?.setRowchange()
 })
 
 currentTrack.addEventListener('ended', ()=> {
     playSong(currentIndex += 1)
     renderTrack()
-    window.deanFunctions.setRowchange()
+    window.deanFunctions?.setRowchange()
 })

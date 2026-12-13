@@ -59,8 +59,7 @@ app.post('/add-songs', upload.fields([
     return res.status(400).json({ error: 'At least one track is required' })
   }
 
-  const uploadedKeys = []   // declared outside try so catch can clean up
-
+  const uploadedKeys = []  
   try {
     const [existing] = await pool.execute(
       'SELECT id FROM songs WHERE title = ?', [albumTitle]
@@ -92,4 +91,25 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: err.message })
 })
 
+
+app.get('/songs/:id', async (req, res) => {
+  try {
+    const [rows] = await pool.execute(
+      'SELECT id, title, artist, filePath, coverPath FROM songs WHERE id = ?',
+      [req.params.id]
+    )
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Song not found' })
+    }
+    const song = rows[0]
+    res.json({
+      ...song,
+      filePath: publicUrl(song.filePath),
+      coverPath: publicUrl(song.coverPath),
+    })
+  } catch (err) {
+    console.error(err)
+    res.status(500).json({ error: 'Database error' })
+  }
+})
 app.listen(3000, () => console.log('Running at localhost:3000'))

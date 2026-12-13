@@ -1,28 +1,36 @@
 
-const form = document.getElementById('album-upload-form')
-console.log(form == null)
-form.addEventListener('submit', async (e) => {
+if (!window.__thisIsLikelyToBeFalse){
+  window.__thisIsLikelyToBeFalse = true
+document.addEventListener('submit', async (e) => {
+ if (e.target.id !== 'album-upload-form') return
   e.preventDefault()
+  const form = e.target
 
-  const  formData = new FormData(e.target)
+  if (form.dataset.busy) return 
+  formData = new FormData(form)
+  const button = form.querySelector('[type = "submit"]')
+  if (button) button.disabled = true 
   console.log(formData.getAll('tracks'))
  
 try{
-  const res = await fetch ('http://localhost:3000/add-songs', {
+  const res = await fetch ('/add-songs', {
     method: 'POST',
     body: formData
   })
 if (!res.ok){
     console.error("Upload failed with ${res.status}")
 }
-else {
-  location.reload()
-}
 const result =  await res.json()
 console.log('Serve response:', result)
+location.reload()
 }
 catch (err){
     console.error("Err submitting album :", err)
 }
+finally {
+  if (button) button.disabled = false
+}
 
-});
+}); 
+}
+
