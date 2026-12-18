@@ -10,7 +10,7 @@ body {
   padding-bottom: 50%;
 }
 #view{
-    transform: scale(0.8) translateY(-30vh);
+    transform: scale(0.8) translateY(-30vh)translateX(100px);
     padding-bottom: 400px;
 }
 
@@ -219,6 +219,7 @@ animation-duration: 3s;
    right: 600px;
    transform: rotate(270deg);
    color: white;
+    font-family: 'Trebuchet MS', sans-serif;
    
   
 }
@@ -682,10 +683,7 @@ opacity: 0.6;
 .topImg:hover .playButton {
     display: inline;
 }
-.webkitWrapped {
- transform: translateX(60px);
 
-}
 
 .fixedbox {
     
@@ -799,7 +797,7 @@ background-color: rgb(247, 255, 255);
     z-index: 999;
     justify-content: center;
     align-items: center;
-    transform: translateX(400px);
+    transform: translateX(500px);
 }
 
 
