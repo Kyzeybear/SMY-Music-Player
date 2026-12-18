@@ -1,17 +1,77 @@
 .upload{
-    display: flex;
     position: absolute;
-    top:20vh;
     left: 50%;
+    top: -120px;
     
     color: white;
      transform: translate(-50%, 50%); 
     }
+#main-Label{
+display: flex;
+font-family: "Raleway", sans-serif;
+position: relative;
+justify-content: center;
+text-transform: uppercase;
+}
+
+.upload label {
+    font-size: 30px;
+    font-family: "Raleway", sans-serif;
+    
+}
+
+.upload button{
+     background-color: rgb(253, 149, 222);
+     border-radius: 10px;
+     display: flex;
+  justify-content: center;  
+  align-items: center; 
+  border: none;
+     border: 1 rgba(255, 255, 255, 0) solid;
+     height:40px;
+     width: 100px;
+}
+
+.upload button svg{
+    stroke: white;
+     fill: white;
+}
+.artist-Icon{
+    transform: translateX(-400%) translateY(153%);
+    stroke: white;
+  stroke-width: 0.5;
+    fill: rgb(255, 255, 255);
+    background-color: rgb(253, 149, 222);
+    border-radius: 2px;
+    height: 35px;
+    width: 60px;
+}
+
+.song-Icon{
+     transform: translateX(-400%) translateY(153%);
+    stroke: white;
+  stroke-width: 0.5;
+    fill: rgb(255, 255, 255);
+    background-color: rgb(253, 149, 222);
+    border-radius: 2px;
+    height: 35px;
+    width: 60px;
+}
+
+#album-upload-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
 .upload input{
     display: flex;
       margin: 0 -50px; 
      justify-self: center;
-
+     height: 30px;
+     width: 400px;
+     border-radius: 5px;
+    
 
 }
 
@@ -19,6 +79,7 @@
      display: flex;
      justify-self: center;
      margin-top: 40px;
+     
 }
 body{
     background-color: black;

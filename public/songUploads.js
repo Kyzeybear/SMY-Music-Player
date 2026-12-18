@@ -14,6 +14,7 @@ document.addEventListener('submit', async (e) => {
 });
   const grid = document.getElementById("song-grid")
   const frag = document.createDocumentFragment();
+
   
   const songsById = {}
   const playList = []
@@ -36,7 +37,8 @@ document.addEventListener('submit', async (e) => {
     songsById[index] = songDict
     playList.push(songDict)
 
-    const card =  document.createElement('div')
+
+    const card =  document.createElement('div')    
     card.className =  'song-card'
     card.dataset.id = index
     card.innerHTML =  `<img src = "${song.coverPath}" loading = "lazy"> <button class = "songplayButton">▶︎</button><p>${song.title} - ${song.artist}</p>`
@@ -61,6 +63,7 @@ document.addEventListener('submit', async (e) => {
     setPlaylist(playList)
     playSong(card.dataset.id)
     renderTrack()
+    setQueue()
       
 
     }) 

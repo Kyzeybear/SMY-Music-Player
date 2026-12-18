@@ -16,6 +16,7 @@ window.musicFunctions.setPlaylist(window.songs.oliviaDeanAlbum)
 window.musicFunctions.playSong(0)
 window.musicFunctions.renderTrack()
 setRowchange()
+setQueue()
 
 })
 backgroundBoxes?.addEventListener ('click', (e) =>{
@@ -24,6 +25,7 @@ backgroundBoxes?.addEventListener ('click', (e) =>{
     renderTrack()
     playSong(rows.indexOf(boxClicked))
     setRowchange()
+    setQueue()
 })
 
 function setRowchange (currentIndex = window.songs.currentIndex) {

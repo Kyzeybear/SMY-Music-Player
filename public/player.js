@@ -72,14 +72,47 @@ function toogleTrack (){
         })
     }
 }
+const queueFrag = document.createDocumentFragment()
+const queueGrid = document.getElementById('queue-grid')
+function setQueue (){
+
+ const nowCard = document.createElement('div')
+ nowCard.className =  'nowPlayingCard'
+ nowCard.innerHTML =  `<h3>Now Playing</h3><img src = "${currentPlaylist[currentIndex]?.srcImg}" loading = "lazy"> <button class = "songplayButton">▶︎</button><h4>${currentPlaylist[currentIndex]?.title} - ${currentPlaylist[currentIndex]?.artist}</h4>`
+ queueFrag.appendChild(nowCard)  
+currentPlaylist.forEach((song, index) => {
+    const queue = document.createElement('div')
+    queue.className = 'queue-card'
+    queue.dataset.id = index
+    queue.innerHTML =  `<img src = "${song.srcImg}" loading = "lazy"> <button class = "songplayButton">▶︎</button><h4>${song.title} - ${song.artist}</h4>`
+    if (index>currentIndex){
+    queueFrag.appendChild(queue);
+    }
+});
+queueGrid.replaceChildren(queueFrag)
+
+}
+
+queueGrid.addEventListener('click', (e)=>{
+ const queueSong = e.target.closest('.queue-card')
+ if(!queueSong) return
+
+setQueue()
+playSong(queueSong.dataset.id)
+renderTrack()
+setQueue()
+
+})
+
 
 function setPlaylist (playlist){
 currentPlaylist = playlist
+setQueue()
 }
 
 
 function renderTrack (){
- songTitle.textContent = currentPlaylist[currentIndex].title + " - " + currentPlaylist[currentIndex].artist
+ songTitle.textContent = currentPlaylist[currentIndex]?.title + " - " + currentPlaylist[currentIndex].artist
  imgSrc.style.backgroundImage = `url(${currentPlaylist[currentIndex].srcImg})`
  
  currentTrack.addEventListener('loadedmetadata', ()=>{
@@ -121,16 +154,19 @@ forwardButton.addEventListener('click', ()=>{
     playSong(currentIndex += 1)
     renderTrack()
     window.deanFunctions?.setRowchange()
+    setQueue()
 })
 
 backwardButton.addEventListener('click', ()=>{
     playSong(currentIndex -= 1)
     renderTrack()
     window.deanFunctions?.setRowchange()
+    setQueue()
 })
 
 currentTrack.addEventListener('ended', ()=> {
     playSong(currentIndex += 1)
     renderTrack()
     window.deanFunctions?.setRowchange()
+    setQueue()
 })
