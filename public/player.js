@@ -39,7 +39,7 @@ const forwardButton = document.querySelector('.forwardButton')
 const backwardButton = document.querySelector('.backButton')
 const homeplayButton = document.querySelector('.playButtonTop')
 
-let currentPlaylist = BeabadoobeePylonAlbum;
+let currentPlaylist = [];
 let currentIndex = 0;
 let savedTime = 0;
 
@@ -111,27 +111,33 @@ setQueue()
 }
 
 
+progress.style.setProperty('--fill', `${currentTrack.currentTime}%`);
+
 function renderTrack (){
- songTitle.textContent = currentPlaylist[currentIndex]?.title + " - " + currentPlaylist[currentIndex].artist
- imgSrc.style.backgroundImage = `url(${currentPlaylist[currentIndex].srcImg})`
+
+ const track = currentPlaylist[currentIndex];
+songTitle.textContent = `${track?.title ?? ""} - ${track?.artist ?? ""}`;
+ imgSrc.style.backgroundImage = `url(${currentPlaylist[currentIndex]?.srcImg})`
  
- currentTrack.addEventListener('loadedmetadata', ()=>{
+currentTrack.addEventListener('loadedmetadata', ()=>{
 progress.max = currentTrack.duration
  }, {once: true})
- 
+}
 currentTrack.addEventListener('timeupdate', ()=> {
-    progress.value = currentTrack.currentTime
+progress.style.setProperty('--fill', `${(currentTrack.currentTime/currentTrack.duration)*100}%`);
+})
+progress.addEventListener('input', ()=> {
+currentTrack.currentTime = Number(progress.value)
+progress.style.setProperty('--fill', `${(currentTrack.currentTime/currentTrack.duration)*100}%`);
 })
 
-progress.onchange = ()=>{
-currentTrack.currentTime = progress.value
-}
-}
+
 
 window.musicFunctions  = {renderTrack, setPlaylist, toogleTrack, playSong}
 window.songs = {BeabadoobeePylonAlbum, oliviaDeanAlbum, get currentIndex() { return currentIndex; }, get currentPlaylist() { return currentPlaylist; }}
 
 
+document.addEventListener('loadedmetadata', renderTrack())
 playPauseButton.addEventListener('click', ()=>{
     toogleTrack ()
     renderTrack()
@@ -170,3 +176,27 @@ currentTrack.addEventListener('ended', ()=> {
     window.deanFunctions?.setRowchange()
     setQueue()
 })
+
+
+const volume = document.querySelector('.volumeBar');
+
+function syncVolume() {
+  if (!volume) return;
+
+  const min = Number(volume.min) || 0;
+  const max = Number(volume.max) || 100;
+  const range = max - min || 1;
+  const current = Number(volume.value);
+
+  const normalized = Math.min(1, Math.max(0, (current - min) / range));
+  volume.style.setProperty('--fill', `${normalized * 100}%`);
+
+  if (currentTrack) {
+    currentTrack.volume = normalized;
+  }
+}
+
+if (volume) {
+  volume.addEventListener('input', syncVolume);
+  syncVolume(); // Sync initial fill and audio volume on load
+}
