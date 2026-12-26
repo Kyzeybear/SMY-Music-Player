@@ -1,0 +1,20 @@
+
+
+#genreForm button{
+     background-color: rgb(253, 149, 222);
+      display: flex;
+     border-radius: 10px;
+      justify-self: center;
+  
+  border: none;
+     border: 1 rgba(255, 255, 255, 0) solid;
+     height:40px;
+     width: 100px;
+}
+
+#genreForm input{ 
+      margin: 0 -50px; 
+     height: 30px;
+     width: 400px;
+     border-radius: 5px;
+}

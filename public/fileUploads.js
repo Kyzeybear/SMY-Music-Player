@@ -2,14 +2,15 @@
 if (!window.__thisIsLikelyToBeFalse){
   window.__thisIsLikelyToBeFalse = true
 document.addEventListener('submit', async (e) => {
- if (e.target.id !== 'album-upload-form') return
+ if (e.target.id !== 'song-upload-form') return
   e.preventDefault()
   const form = e.target
 
   if (form.dataset.busy) return 
   formData = new FormData(form)
   const button = form.querySelector('[type = "submit"]')
-  if (button) button.disabled = true 
+  if (button) button.disabled = true
+  button.style.opacity = 0.8
   console.log(formData.getAll('tracks'))
  
 try{
@@ -29,6 +30,7 @@ catch (err){
 }
 finally {
   if (button) button.disabled = false
+  button.style.opacity = 1
 }
 
 }); 

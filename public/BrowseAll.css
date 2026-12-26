@@ -1,0 +1,70 @@
+body{
+    background-color: black;
+}  
+
+
+#browseAll-grid{   
+position: absolute;
+display: grid;
+width: 55%;
+background-color: rgba(209, 15, 15, 0);
+  min-height: 0px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  align-items: center;
+  transform:translateY(400px)translateX(-58%);
+  align-content: start;
+  grid-auto-rows: auto;
+}
+#browseAll-grid img {
+  width: 105%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  
+}
+
+.song-card {
+  position: relative;
+}
+
+.song-card p {
+    color: white;
+    font-family: "Raleway", sans-serif;
+}
+
+.songplayButton{
+    height: 50px;
+    width: 50px;
+    background-color: rgba(37, 37, 37, 0.397);
+    border-color: rgba(240, 248, 255, 0);
+    border-radius: 50%;
+    position: absolute;
+    top: 55%;
+    right: 3%;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    display: none;
+}
+
+.songplayButton:hover{
+    cursor: pointer;
+}
+.song-card:hover{
+    opacity: 80%;
+}
+.song-card:hover .songplayButton {
+display: inline;
+opacity: 1;
+opacity: 100%;
+}
+
+#browseAll-Label{
+display: flex;
+position: absolute;
+font-family: "Raleway", sans-serif;
+color: white;
+transform: translateY(-95%);
+top: 0%;
+}

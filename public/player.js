@@ -78,13 +78,14 @@ function setQueue (){
 
  const nowCard = document.createElement('div')
  nowCard.className =  'nowPlayingCard'
- nowCard.innerHTML =  `<h3>Now Playing</h3><img src = "${currentPlaylist[currentIndex]?.srcImg}" loading = "lazy"> <button class = "songplayButton">▶︎</button><h4>${currentPlaylist[currentIndex]?.title} - ${currentPlaylist[currentIndex]?.artist}</h4>`
+ nowCard.innerHTML =  `<h3>Now Playing</h3><img src = "${currentPlaylist[currentIndex]?.srcImg}" loading = "lazy"> <button class = "songplayButton">▶︎</button><h4>${currentPlaylist[currentIndex]?.title}</h4><h4 id = "nowPlayingartistName">${currentPlaylist[currentIndex]?.artist}</h4>`
  queueFrag.appendChild(nowCard)  
 currentPlaylist.forEach((song, index) => {
     const queue = document.createElement('div')
     queue.className = 'queue-card'
     queue.dataset.id = index
-    queue.innerHTML =  `<img src = "${song.srcImg}" loading = "lazy"> <button class = "songplayButton">▶︎</button><h4>${song.title} - ${song.artist}</h4>`
+    queue.innerHTML =  `<img src = "${song.srcImg}" loading = "lazy"> <button class = "songplayButton">▶︎</button><h4>${song.title}
+    </h4><h4 id = "artistNames">${song.artist}</h4>`
     if (index>currentIndex){
     queueFrag.appendChild(queue);
     }

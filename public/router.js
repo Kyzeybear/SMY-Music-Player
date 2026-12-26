@@ -36,6 +36,7 @@ viewBox.classList.toggle('uploads-active', pageName === 'fileUploads')
 
 let albumScriptLoaded = false;
 let isUploadPage = false;
+let isBrowseAllPage = false
 
 function createScript (scriptId, scriptSrc, onReady){
     if(document.getElementById(scriptId)){
@@ -64,20 +65,17 @@ function loadAlbumScript(pageName) {
         createScript('file-uploads-script','fileUploads.js')
     }
 }
-
+let browseLoadCount = 1
 function albumRender(pageName, html){
     const isNewAlbumPage = showPage(pageName, html);
     if (isNewAlbumPage) loadAlbumScript(pageName);
-    if (ablbumPageLoaded) {
-    history.pushState({ pageName: 'album', isAlbumPage: true }, "", "#the-art-of-loving");
-    ablbumPageLoaded = true;
-    isUploadPage = false;
-}
-    if (isUploadPage){
-    history.pushState({ pageName: 'fileUploads', isAlbumPage: false }, "", "#fileUploads");    
-    window.scrollTo(0, 0);
-    viewBox.style.display = 'flex';
+    if(pageName.includes("BrowseAll") && browseLoadCount<2 ) reflectSongs(), browseLoadCount++;
+    if(pageName) {
+    const albumStatus = pageName.includes('album')
+    history.pushState({ pageName: pageName, isAlbumPage: albumStatus }, "", `#${pageName}`);   
     }
+    viewBox.style.display = 'flex';
+     window.scrollTo(0, 0);
 }
 
 document.addEventListener('click',(e)=>{
@@ -122,6 +120,20 @@ isUploadPage = true
 fetch('fileUploads.html')
         .then (response => response.text())
         .then (html => albumRender('fileUploads',html))
+        .catch (err => console.log('error caught', err))
+
+
+
+
+})
+
+document.addEventListener('click', (e)=>{
+const browseAllButton = e.target.closest('.browseAll')
+if (!browseAllButton) return;
+isBrowseAllPage = true 
+fetch('BrowseAll.html')
+        .then (response => response.text())
+        .then (html => albumRender('BrowseAll',html))
         .catch (err => console.log('error caught', err))
 
 

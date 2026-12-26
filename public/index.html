@@ -3,7 +3,9 @@
 <html>
 
 
-<head> <div class="page-wrapperHead">
+<head> 
+  <link rel="icon" type="image/png" href="/public/images/smyLogo2.png">
+  <div class="page-wrapperHead">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,23 +28,20 @@
 <div class = "pageHead"> 
 <div class = "topBox"></div>
 </div>
-  <h1 id="smy1"><a href="#/" style="color:inherit;text-decoration:none;">SMY</a></h1>
 <link rel="stylesheet" href="style.css">
-<!-- route-css starts empty; router.js sets its href to whichever
-     album/song page is currently showing, and clears it again when
-     you're back on the home route. Keeping it as ONE link tag that
-     we repoint (instead of adding a new <link> per route) means the
-     previous route's stylesheet is automatically removed. -->
 <link id="route-css" rel="stylesheet" href="">
     <title>
-    Song Library: Free Open Song Library
+    SMY - Web Player 
     </title>
 >
     
 </button>
 <form action="index.php" method="get">
-
-  <input id="search1" type = "text" placeholder="          Search the Site" aria-label>
+<div class = "SearchWrapped">
+  <label for="search1"><svg id = "searchIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M19.6,21l-6.3-6.3q-0.75,0.6-1.72,0.95T9.5,16q-2.72,0-4.61-1.89Q3,12.23 3,9.5Q3,6.77 4.89,4.89T9.5,3t4.61,1.89T16,9.5q0,1.1-0.35,2.07T14.7,13.3L21,19.6L19.6,21ZM9.5,14q1.88,0 3.19-1.31T14,9.5T12.69,6.31T9.5,5T6.31,6.31T5,9.5t1.31,3.19T9.5,14Z"/></svg></label>
+  <h1 id="smy1"><a href="#/" style="color:inherit;text-decoration:none;">SMY</a></h1>
+  <input id="mainSearch" type = "text" placeholder="Search the Site" aria-label>
+</div>
 
 </form>
  <hr class = "hrTop">
@@ -195,8 +194,11 @@ allowfullscreen></iframe>
 
 
 </div>
-<div id = "song-grid">
 <span class ="Browsesongs"><h3>Browse Songs</h3></span>
+<div id = "song-grid">
+</div>
+<span class ="browseAll"><h3>Browse All</h3></span>
+<div id = "UploadedAlbums-grid">
 </div>
 
 <div class ="page-wrapperFoot">
@@ -243,6 +245,7 @@ allowfullscreen></iframe>
    <button class = "backButton">⏮</button>
    <button class = "forwardButton">⏭</button>
     <div class = "srcImg"></div>
+    
   
 
 <div class = "songNameMediaWrapper">

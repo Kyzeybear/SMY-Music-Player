@@ -1,20 +1,6 @@
-document.addEventListener('submit', async (e) => {
-  const form = e.target.closest('#albumForm');
-  if (!form) return;
-  e.preventDefault();
-
-  try {
-    const res = await fetch('/add-songs', { method: 'POST', body: new FormData(form) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
-    console.log('Saved, id:', data.id);
-  } catch (err) {
-    console.error(err);
-  }
-});
   const grid = document.getElementById("song-grid")
   const frag = document.createDocumentFragment();
-
+  const browseGrid = document.getElementById("browseAll-grid")
   
   const songsById = {}
   const playList = []
@@ -24,6 +10,8 @@ document.addEventListener('submit', async (e) => {
     try {
     const res = await fetch('/songs');   
     const songs = await res.json();
+    frag.replaceChildren();
+    playList.length = 0
     songs.forEach((song, index) => {
       
       const songDict = {
@@ -41,18 +29,20 @@ document.addEventListener('submit', async (e) => {
     const card =  document.createElement('div')    
     card.className =  'song-card'
     card.dataset.id = index
-    card.innerHTML =  `<img src = "${song.coverPath}" loading = "lazy"> <button class = "songplayButton">▶︎</button><p>${song.title} - ${song.artist}</p>`
+    card.innerHTML =  `<img src = "${song.coverPath}" loading = "lazy"> <button class = "songplayButton">▶︎</button><p>${song.title}
+    </p><p>${song.artist}</p>`
     frag.appendChild(card)
     })
 
-    grid.appendChild(frag)
+    document.getElementById("song-grid")?.appendChild(frag.cloneNode(true))
+    document.getElementById("browseAll-grid")?.appendChild(frag.cloneNode(true)) || console.log("nul node")
   
   } catch (err) {
     console.error(err);
   }
   }
 
-  grid.addEventListener('click', (e) =>{
+  document.addEventListener('click', (e) =>{
       const card = e.target.closest('.song-card')
       const songButton = e.target.closest('.songplayButton')
       if (!songButton) return
