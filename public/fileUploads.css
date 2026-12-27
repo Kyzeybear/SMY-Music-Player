@@ -1,10 +1,11 @@
+
+
 .upload{
     position: absolute;
     left: 50%;
-    top: -120px;
-    
+    top: 110px;
     color: white;
-     transform: translate(-50%, 50%); 
+     transform: translate(-40%); 
     }
 #main-Label{
 display: flex;
@@ -37,7 +38,7 @@ text-transform: uppercase;
      fill: white;
 }
 .artist-Icon{
-    transform: translateX(-400%) translateY(153%);
+    transform: translateX(-200%) translateY(125%);
     stroke: white;
   stroke-width: 0.5;
     fill: rgb(255, 255, 255);
@@ -48,7 +49,7 @@ text-transform: uppercase;
 }
 
 .song-Icon{
-     transform: translateX(-400%) translateY(153%);
+     transform: translateX(-200%) translateY(125%);
     stroke: white;
   stroke-width: 0.5;
     fill: rgb(255, 255, 255);
@@ -67,7 +68,7 @@ text-transform: uppercase;
 .upload input{
     display: flex;
       margin: 0 -50px; 
-     justify-self: center;
+     
      height: 30px;
      width: 400px;
      border-radius: 5px;
@@ -83,4 +84,24 @@ text-transform: uppercase;
 }
 body{
     background-color: black;
+}
+
+
+#genreForm button{
+     background-color: rgb(253, 149, 222);
+      display: flex;
+     border-radius: 10px;
+      justify-self: center;
+  
+  border: none;
+     border: 1 rgba(255, 255, 255, 0) solid;
+     height:40px;
+     width: 100px;
+}
+
+#genreForm input{ 
+      margin: 0 -50px; 
+     height: 30px;
+     width: 400px;
+     border-radius: 5px;
 }

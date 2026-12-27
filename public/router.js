@@ -64,6 +64,10 @@ function loadAlbumScript(pageName) {
     else if (pageName ==  "fileUploads"){
         createScript('file-uploads-script','fileUploads.js')
     }
+    else {
+        createScript(`${pageName}-script`, `${pageName}.js`)
+    }
+
 }
 let browseLoadCount = 1
 function albumRender(pageName, html){
@@ -126,6 +130,21 @@ fetch('fileUploads.html')
 
 
 })
+
+document.addEventListener('click', (e)=> {
+ const albumUploads = e.target.closest('#albumUploadsButton')
+ if(!albumUploads) return 
+
+ isUploadPage = true 
+fetch('albumUploads.html')
+        .then (response => response.text())
+        .then (html => albumRender('albumUploads',html))
+        .catch (err => console.log('error caught', err))
+
+
+})
+
+
 
 document.addEventListener('click', (e)=>{
 const browseAllButton = e.target.closest('.browseAll')

@@ -928,6 +928,20 @@ body {
 #fileUploadsButton:hover{
     cursor: pointer;
 }
+
+#albumUploadsButton{
+   border-radius: 20px;
+   width: 130px;
+   height: 40px; 
+     border: none;
+   font-family:"Archivo Black", sans-serif;
+   position: absolute;
+  bottom: 20px;
+  left: 200px;
+}
+#albumUploadsButton:hover{
+    cursor: pointer;
+}
 #fileBrowseButton{
    border-radius: 20px;
    width: 130px;
