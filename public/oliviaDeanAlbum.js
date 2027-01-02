@@ -5,7 +5,7 @@
 
 let listName = document.querySelector('.timeList')
 const playButton = document.querySelector('.playButton')
-const backgroundBoxes = document.querySelector('.thickHoverDisplayWrapped')
+const backgroundBoxes = document.querySelector('.thic                       kHoverDisplayWrapped')
 const rows =  Array.from(backgroundBoxes?.children ?? []);
 const rowColor = 'rgba(68, 68, 68, 0.29)'
 const rowColorTrans = 'rgba(139, 28, 28, 0)'
@@ -20,7 +20,7 @@ setQueue()
 
 })
 backgroundBoxes?.addEventListener ('click', (e) =>{
-    setPlaylist(oliviaDeanAlbum)
+    if(!document.getElementById("isNotArtOfLoving")) setPlaylist(oliviaDeanAlbum)
     const boxClicked = e.target
     renderTrack()
     playSong(rows.indexOf(boxClicked))

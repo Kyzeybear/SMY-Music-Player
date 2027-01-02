@@ -64,6 +64,11 @@ function loadAlbumScript(pageName) {
     else if (pageName ==  "fileUploads"){
         createScript('file-uploads-script','fileUploads.js')
     }
+     else if (pageName.includes('Album')){
+        createScript('olivia-dean-script','oliviaDeanAlbum.js',() =>{
+         })
+        albumScriptLoaded = true
+    }
     else {
         createScript(`${pageName}-script`, `${pageName}.js`)
     }

@@ -158,7 +158,7 @@ app.post('/add-albums', upload.any(), async(req,res)=>{
       
     for(const song of songs) {
     const albumTrackKey = await uploadFile(song.file, 'AlbumTracks')
-    uploadedTrackKeys.push(albumTrackKey)
+    uploadedTrackKeys.push({key: albumTrackKey, title: song.title})
     }
 
     const ArtistImgKey = albumArtistImgFile? await uploadFile(albumArtistImgFile, 'ArtistImg'): null
@@ -188,8 +188,11 @@ app.post('/add-albums', upload.any(), async(req,res)=>{
      
      return {
       ...r,
-      tracksPath: (urlPath).map(key =>
-        publicUrl(key)
+      tracksPath: (urlPath).map(song => ({
+          title: song.title,
+          url: publicUrl(song.key)
+      })
+        
       ),
       coversPath: publicUrl(r.albumCoverPath),
       artistImgPath: publicUrl(r.albumArtistImg)
